@@ -1,0 +1,12 @@
+root = true
+
+[*.cs]
+# Enable RCS1213 for unused member declarations
+dotnet_diagnostic.RCS1213.severity = warning
+
+# Optionally enable other unused code diagnostics
+dotnet_diagnostic.RCS1163.severity = warning  # Unused parameter
+dotnet_diagnostic.RCS1175.severity = warning  # Unused this parameter
+
+# Disable all other Roslynator rules to focus only on unused code
+dotnet_analyzer_diagnostic.category-roslynator.severity = none

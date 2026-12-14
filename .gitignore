@@ -1,0 +1,37 @@
+*.tar.gz
+*.zip
+*.tgz
+*.tar.gz
+*.zip
+*.tgz
+
+# .NET build output (rebuild with `dotnet build` / `dotnet publish`)
+bin/
+obj/
+
+# Published app binary (rebuild with `dotnet publish`; do not store in Git)
+publish/
+
+# OAuth state files written next to the app binary (see mapget.cs _oauthStateDir)
+tmp/
+
+# Build outputs under vendored trees
+third_party/**/bin/
+third_party/**/obj/
+
+# Local secrets/overrides (ntfy topic URL, AMI/Zoho/MySQL values)
+appsettings.Production.json
+publish/appsettings.Production.json
+
+# Live OAuth tokens and click-to-dial master key (deploy preserves /opt/zoho copies)
+zoho_tokens.json
+usersMasterKey.json
+**/zoho_tokens.json
+**/usersMasterKey.json
+
+# Local DB dumps (OAuth tokens, client secrets, call PII)
+zoho.sql
+
+# Python bytecode
+__pycache__/
+*.pyc

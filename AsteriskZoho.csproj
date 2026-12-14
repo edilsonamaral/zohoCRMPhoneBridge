@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- NU1605 is expected: keep Microsoft.Extensions.* pinned. Do not bump versions to clear it. -->
+    <NoWarn>$(NoWarn);NU1605</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <PackageReference Include="Polly" Version="8.6.3" />
+    <PackageReference Include="Roslynator.Analyzers" Version="4.15.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- Sufficit: forked Manager+Core with GenericUserEvent (replaces NuGet + PeerStatus/AsterNET) -->
+    <!-- Aligned with forked Sufficit.Manager / Shared (9.0.15+ / 9.0.18) -->
+    <PackageReference Include="System.Text.Json" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" Version="9.0.20" />
+    <PackageReference Include="System.Threading.Channels" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.20" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.20" />
+
+    <!-- Serilog stays AS-IS -->
+    <PackageReference Include="Serilog.Sinks.PeriodicBatching" Version="5.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="wwwroot/index.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <!-- Do not compile vendored sources into this project; only ProjectReference builds them. -->
+  <ItemGroup>
+    <Compile Remove="third_party/**" />
+    <Content Remove="third_party/**" />
+    <EmbeddedResource Remove="third_party/**" />
+    <None Remove="third_party/**" />
+    <None Include="third_party/sufficit/README.md" />
+  </ItemGroup>
+  <!-- publish.sh writes its output into ./publish; without this, each build picks up the
+       previous publish output as content and nests it one level deeper. -->
+  <ItemGroup>
+    <Compile Remove="publish/**" />
+    <Content Remove="publish/**" />
+    <EmbeddedResource Remove="publish/**" />
+    <None Remove="publish/**" />
+    <!-- Temporary SDK pin written by publish.sh; never ship it. -->
+    <Content Remove="global.json" />
+    <None Remove="global.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vendored Sufficit fork (GenericUserEvent + scalar AMI fix). See third_party/sufficit/README.md -->
+    <ProjectReference Include="third_party\sufficit\sufficit-asterisk-manager\src\Sufficit.Asterisk.Manager.csproj" />
+  </ItemGroup>
+</Project>

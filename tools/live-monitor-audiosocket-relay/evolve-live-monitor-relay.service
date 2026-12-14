@@ -1,0 +1,23 @@
+[Unit]
+Description=EvolveAuth Live Monitor AudioSocket relay
+After=network.target
+Documentation=file:///opt/evolve-live-monitor-relay/README.md
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/evolve-live-monitor-relay
+ExecStart=/usr/bin/python3 /opt/evolve-live-monitor-relay/relay.py --secret-file /opt/evolve-live-monitor-relay/secret
+Restart=on-failure
+RestartSec=2
+# Least privilege: only needs bind 127.0.0.1:17888 + 0.0.0.0:17889
+User=root
+Group=root
+# Harden a bit
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/evolve-live-monitor-relay
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
