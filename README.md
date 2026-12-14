@@ -1,6 +1,5 @@
 # Asterisk ↔ Zoho Bridge (ASP.NET Core)
 
-Sanitized public snapshot of an Asterisk AMI → Zoho PhoneBridge integration. Live credentials, customer data, production hostnames, and git history from the private repo are not included. Configure OAuth, AMI, and MySQL locally via gitignored `appsettings.Production.json`.
 
 > ASP.NET Core service that listens to **Asterisk AMI** events and syncs call state to **Zoho PhoneBridge**. Includes OAuth, click-to-dial, call control, recording URLs, and MySQL persistence.
 
