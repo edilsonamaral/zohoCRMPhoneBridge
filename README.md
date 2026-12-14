@@ -330,4 +330,4 @@ dotnet build
 
 ## License
 
-No license file is included in this repository. Treat as proprietary unless otherwise specified by the project owner.
+[PolyForm Noncommercial License 1.0.0](LICENSE). Personal, educational, and other noncommercial use is allowed. Use in a business is not. See `LICENSE` for the full terms.
